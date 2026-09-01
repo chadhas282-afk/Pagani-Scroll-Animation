@@ -138,3 +138,23 @@ gsap.fromTo('.narrative-word',
     scrollTrigger: {
       trigger: '#section-narrative',
       start: 'top 80%',
+       }
+  }
+);
+
+gsap.fromTo('.narrative-char', 
+  { color: 'rgba(229, 229, 231, 0.2)' },
+  {
+    color: 'rgba(229, 229, 231, 1)',
+    stagger: 0.1,
+    scrollTrigger: {
+      trigger: '#section-narrative',
+      start: 'top 60%',
+      end: 'bottom 40%',
+      scrub: 1
+    }
+  }
+);
+
+gsap.from('.cta-headline', {
+  y: 100,
