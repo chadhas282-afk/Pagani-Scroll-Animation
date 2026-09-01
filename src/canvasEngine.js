@@ -28,3 +28,18 @@ export class CanvasEngine {
     this.setupScrollTrigger();
   }
   
+  resize() {
+    const dpr = window.devicePixelRatio || 1;
+    const rect = this.canvas.parentElement.getBoundingClientRect();
+    this.canvas.width = rect.width * dpr;
+    this.canvas.height = rect.height * dpr;
+
+    this.context.imageSmoothingEnabled = true;
+    this.context.imageSmoothingQuality = 'high';
+    
+    this.render();
+  }
+  
+  preloadImages() {
+    return new Promise((resolve) => {
+      let loaded = 0;
