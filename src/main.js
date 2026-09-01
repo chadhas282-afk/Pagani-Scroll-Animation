@@ -28,3 +28,18 @@ gsap.ticker.lagSmoothing(0);
 new CanvasEngine('hero-canvas', 176, 'ezgif-frame-', '/frames', '#sequence-container');
 
 new CanvasEngine('second-canvas', 290, 'ezgif-frame-', '/sequence2', '#sequence-container-2');
+
+const cursor = document.querySelector('.cursor');
+const moveCursor = (e) => {
+  gsap.to(cursor, {
+    x: e.clientX,
+    y: e.clientY,
+    duration: 0.1,
+    ease: 'power2.out'
+  });
+};
+window.addEventListener('mousemove', moveCursor);
+
+const interactiveElements = document.querySelectorAll('button, .material-item');
+interactiveElements.forEach(el => {
+  el.addEventListener('mouseenter', () => cursor.classList.add('hovered'));
