@@ -43,3 +43,18 @@ window.addEventListener('mousemove', moveCursor);
 const interactiveElements = document.querySelectorAll('button, .material-item');
 interactiveElements.forEach(el => {
   el.addEventListener('mouseenter', () => cursor.classList.add('hovered'));
+  el.addEventListener('mouseleave', () => cursor.classList.remove('hovered'));
+});
+
+gsap.to('.hero-content', {
+  opacity: 1,
+  y: 0,
+  duration: 1.5,
+  delay: 0.2,
+  ease: 'power3.out'
+});
+
+gsap.to('#section-hero', {
+  opacity: 0,
+  y: -50,
+  ease: 'power1.inOut',
