@@ -43,3 +43,18 @@ export class CanvasEngine {
   preloadImages() {
     return new Promise((resolve) => {
       let loaded = 0;
+      for (let i = 1; i <= this.totalFrames; i++) {
+        const img = new Image();
+        const frameNumber = i.toString().padStart(3, '0');
+        img.src = `${this.framePath}/${this.framePrefix}${frameNumber}.jpg`;
+        img.onload = () => {
+          loaded++;
+          if (loaded === this.totalFrames) {
+            resolve();
+          }
+        };
+        
+        img.onerror = () => {
+          console.error(`Failed to load ${img.src}`);
+          loaded++;
+          if (loaded === this.totalFrames) {
