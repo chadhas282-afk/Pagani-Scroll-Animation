@@ -88,3 +88,18 @@ gsap.to('#sequence-2-text', {
     scrub: true
   }
 });
+
+gsap.to('#sequence-2-text', {
+  opacity: 0,
+  y: -20,
+  ease: 'power2.in',
+  scrollTrigger: {
+    trigger: '#sequence-container-2',
+    start: 'bottom 150%',
+    end: 'bottom 100%',
+    scrub: true
+  }
+});
+
+const narrativeText = document.querySelector('.narrative-text');
+const words = narrativeText.innerText.split(' ');
