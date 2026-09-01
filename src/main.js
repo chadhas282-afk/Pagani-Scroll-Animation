@@ -58,3 +58,18 @@ gsap.to('#section-hero', {
   opacity: 0,
   y: -50,
   ease: 'power1.inOut',
+  scrollTrigger: {
+    trigger: '#sequence-container',
+    start: 'top top',
+    end: 'top -50%',
+    scrub: true
+  }
+});
+
+gsap.to('.split-left', {
+  backgroundPosition: '50% 100%',
+  ease: 'none',
+  scrollTrigger: {
+    trigger: '#section-macro',
+    start: 'top bottom',
+    end: 'bottom top',
