@@ -28,3 +28,18 @@ body {
   border: 1px solid var(--color-titanium);
   border-radius: 50%;
   pointer-events: none;
+   transform: translate(-50%, -50%);
+  z-index: 9999;
+  transition: width 0.3s, height 0.3s, background-color 0.3s, mix-blend-mode 0.3s;
+  mix-blend-mode: difference;
+}
+
+.cursor.hovered {
+  width: 50px;
+  height: 50px;
+  background-color: rgba(229, 229, 231, 0.2);
+  backdrop-filter: blur(2px);
+}
+
+#canvas-container {
+  position: fixed;
