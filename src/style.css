@@ -58,3 +58,18 @@ canvas {
   height: 100%;
   object-fit: cover;
 }
+
+.panel {
+  min-height: 100vh;
+  width: 100vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 10;
+  padding: 5vw;
+}
+
+#other-content-wrapper .panel:not(#section-macro) {
+  background: var(--color-obsidian);
+}
