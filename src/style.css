@@ -1,0 +1,15 @@
+:root {
+  --color-obsidian: #000000;
+  --color-charcoal: #0B0B0C;
+  --color-titanium: #E5E5E7;
+  --color-copper: #D4AF37;
+  --font-primary: 'Inter', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
