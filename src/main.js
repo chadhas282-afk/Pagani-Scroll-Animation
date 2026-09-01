@@ -188,3 +188,18 @@ gsap.from('.btn-pill', {
   ease: 'power3.out',
   scrollTrigger: {
     trigger: '#section-cta',
+      start: 'top 80%',
+  }
+});
+
+const btn = document.querySelector('.btn-pill');
+btn.addEventListener('mousemove', (e) => {
+  const rect = btn.getBoundingClientRect();
+  const x = e.clientX - rect.left - rect.width / 2;
+  const y = e.clientY - rect.top - rect.height / 2;
+  
+  gsap.to(btn, {
+    x: x * 0.4,
+    y: y * 0.4,
+    duration: 0.3,
+    ease: 'power2.out'
