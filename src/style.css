@@ -73,3 +73,18 @@ canvas {
 #other-content-wrapper .panel:not(#section-macro) {
   background: var(--color-obsidian);
 }
+
+#section-hero {
+  align-items: flex-end;
+  padding-bottom: 10vh;
+}
+
+.hero-content {
+  text-align: center;
+  width: 100%;
+  opacity: 0;   transform: translateY(20px);
+}
+
+.hero-headline {
+  font-size: 4vw;
+  font-weight: 800;
