@@ -158,3 +158,18 @@ gsap.fromTo('.narrative-char',
 
 gsap.from('.cta-headline', {
   y: 100,
+  opacity: 0,
+  scale: 0.9,
+  duration: 1.2,
+  ease: 'power4.out',
+  scrollTrigger: {
+    trigger: '#section-cta',
+    start: 'top 80%',
+  }
+});
+
+gsap.from('.cta-sub', {
+  y: 50,
+  opacity: 0,
+  duration: 1,
+  delay: 0.2,
