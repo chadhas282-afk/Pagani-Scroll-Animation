@@ -73,3 +73,18 @@ gsap.to('.split-left', {
     trigger: '#section-macro',
     start: 'top bottom',
     end: 'bottom top',
+    scrub: true
+  }
+});
+
+gsap.to('#sequence-2-text', {
+  opacity: 1,
+  y: 0,
+  ease: 'power2.out',
+  scrollTrigger: {
+    trigger: '#sequence-container-2',
+    start: 'top top',
+    end: 'top -50%',
+    scrub: true
+  }
+});
