@@ -118,3 +118,23 @@ words.forEach(word => {
   word.split('').forEach(char => {
     const charSpan = document.createElement('span');
     charSpan.innerText = char;
+    charSpan.classList.add('narrative-char');
+    wordInner.appendChild(charSpan);
+  });
+  
+  wordContainer.appendChild(wordInner);
+  narrativeText.appendChild(wordContainer);
+});
+
+gsap.fromTo('.narrative-word', 
+  { y: '100%', opacity: 0, rotateZ: 3 },
+  {
+    y: '0%',
+    opacity: 1,
+    rotateZ: 0,
+    stagger: 0.02,
+    duration: 0.8,
+    ease: 'power3.out',
+    scrollTrigger: {
+      trigger: '#section-narrative',
+      start: 'top 80%',
