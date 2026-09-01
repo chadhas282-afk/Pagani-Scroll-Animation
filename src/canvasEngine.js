@@ -58,3 +58,18 @@ export class CanvasEngine {
           console.error(`Failed to load ${img.src}`);
           loaded++;
           if (loaded === this.totalFrames) {
+             resolve();
+          }
+        };
+        this.images.push(img);
+      }
+    });
+  }
+  
+  render() {
+    const frameIndex = Math.round(this.currentFrame.frame);
+    if (this.images[frameIndex]) {
+      const img = this.images[frameIndex];
+      
+      const hRatio = this.canvas.width / img.width;
+      const vRatio = this.canvas.height / img.height;
