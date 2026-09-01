@@ -138,7 +138,7 @@ gsap.fromTo('.narrative-word',
     scrollTrigger: {
       trigger: '#section-narrative',
       start: 'top 80%',
-       }
+    }
   }
 );
 
@@ -188,7 +188,7 @@ gsap.from('.btn-pill', {
   ease: 'power3.out',
   scrollTrigger: {
     trigger: '#section-cta',
-      start: 'top 80%',
+    start: 'top 80%',
   }
 });
 
@@ -203,3 +203,14 @@ btn.addEventListener('mousemove', (e) => {
     y: y * 0.4,
     duration: 0.3,
     ease: 'power2.out'
+  });
+});
+
+btn.addEventListener('mouseleave', () => {
+  gsap.to(btn, {
+    x: 0,
+    y: 0,
+    duration: 0.8,
+    ease: 'elastic.out(1, 0.3)'
+  });
+});
