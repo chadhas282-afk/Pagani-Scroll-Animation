@@ -13,7 +13,7 @@ export class CanvasEngine {
     this.triggerId = triggerId;
     
     this.images = [];
-     this.currentFrame = { frame: 0, scale: 1.0 };
+    this.currentFrame = { frame: 0, scale: 1.0 };
     
     this.resize = this.resize.bind(this);
     window.addEventListener('resize', this.resize);
@@ -58,7 +58,7 @@ export class CanvasEngine {
           console.error(`Failed to load ${img.src}`);
           loaded++;
           if (loaded === this.totalFrames) {
-             resolve();
+            resolve();
           }
         };
         this.images.push(img);
@@ -88,3 +88,21 @@ export class CanvasEngine {
       );
     }
   }
+  
+  setupScrollTrigger() {
+    
+    gsap.to(this.currentFrame, {
+      frame: this.totalFrames - 1,
+      scale: 1.1, 
+      snap: "frame",
+      ease: "none",
+      scrollTrigger: {
+        trigger: this.triggerId,
+        start: "top top",
+        end: "bottom bottom",
+        scrub: 0.1 
+      },
+      onUpdate: () => this.render()
+    });
+  }
+}
