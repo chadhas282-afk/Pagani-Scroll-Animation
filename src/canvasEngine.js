@@ -13,3 +13,18 @@ export class CanvasEngine {
     this.triggerId = triggerId;
     
     this.images = [];
+     this.currentFrame = { frame: 0, scale: 1.0 };
+    
+    this.resize = this.resize.bind(this);
+    window.addEventListener('resize', this.resize);
+    
+    this.init();
+  }
+  
+  async init() {
+    this.resize();
+    await this.preloadImages();
+    this.render();
+    this.setupScrollTrigger();
+  }
+  
