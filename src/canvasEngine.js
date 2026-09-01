@@ -73,3 +73,18 @@ export class CanvasEngine {
       
       const hRatio = this.canvas.width / img.width;
       const vRatio = this.canvas.height / img.height;
+      const baseRatio = Math.max(hRatio, vRatio);
+      const ratio = baseRatio * this.currentFrame.scale; 
+      
+      const centerShift_x = (this.canvas.width - img.width * ratio) / 2;
+      const centerShift_y = (this.canvas.height - img.height * ratio) / 2;
+      
+      this.context.clearRect(0, 0, this.canvas.width, this.canvas.height);
+      this.context.drawImage(
+        img, 
+        0, 0, img.width, img.height,
+        Math.floor(centerShift_x), Math.floor(centerShift_y), 
+        Math.floor(img.width * ratio), Math.floor(img.height * ratio)
+      );
+    }
+  }
