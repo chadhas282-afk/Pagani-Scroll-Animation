@@ -173,3 +173,18 @@ gsap.from('.cta-sub', {
   opacity: 0,
   duration: 1,
   delay: 0.2,
+  ease: 'power3.out',
+  scrollTrigger: {
+    trigger: '#section-cta',
+    start: 'top 80%',
+  }
+});
+
+gsap.from('.btn-pill', {
+  y: 50,
+  opacity: 0,
+  duration: 1,
+  delay: 0.4,
+  ease: 'power3.out',
+  scrollTrigger: {
+    trigger: '#section-cta',
