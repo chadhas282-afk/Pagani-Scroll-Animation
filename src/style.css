@@ -103,3 +103,19 @@ canvas {
 
 .btn-thin {
   background: transparent;
+  color: var(--color-titanium);
+  border: 1px solid rgba(229, 229, 231, 0.3);
+  padding: 1rem 3rem;
+  font-family: var(--font-primary);
+  font-size: 0.9rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: none;
+  transition: all 0.4s ease;
+}
+
+.btn-thin:hover {
+  border-color: var(--color-copper);
+  color: var(--color-copper);
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+}
