@@ -103,3 +103,18 @@ gsap.to('#sequence-2-text', {
 
 const narrativeText = document.querySelector('.narrative-text');
 const words = narrativeText.innerText.split(' ');
+narrativeText.innerHTML = '';
+words.forEach(word => {
+  const wordContainer = document.createElement('span');
+  wordContainer.style.display = 'inline-block';
+  wordContainer.style.overflow = 'hidden';
+  wordContainer.style.marginRight = '0.25em';
+  wordContainer.style.paddingTop = '10px';
+  
+  const wordInner = document.createElement('span');
+  wordInner.style.display = 'inline-block';
+  wordInner.classList.add('narrative-word');
+  
+  word.split('').forEach(char => {
+    const charSpan = document.createElement('span');
+    charSpan.innerText = char;
