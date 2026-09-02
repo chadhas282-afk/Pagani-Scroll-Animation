@@ -13,7 +13,7 @@
 }
 
 body {
-    background-color: var(--color-obsidian);
+  background-color: var(--color-obsidian);
   color: var(--color-titanium);
   font-family: var(--font-primary);
   overflow-x: hidden;
@@ -28,7 +28,7 @@ body {
   border: 1px solid var(--color-titanium);
   border-radius: 50%;
   pointer-events: none;
-   transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
   z-index: 9999;
   transition: width 0.3s, height 0.3s, background-color 0.3s, mix-blend-mode 0.3s;
   mix-blend-mode: difference;
@@ -148,7 +148,7 @@ canvas {
   line-height: 1.4;
   padding: 0 5vw;
   color: var(--color-titanium);
-  }
+}
 
 #section-narrative {
   min-height: 40vh;
@@ -238,3 +238,10 @@ canvas {
 }
 
 .btn-pill:hover {
+  transform: scale(1.05);
+}
+
+.btn-pill:hover::before {
+  left: 100%;
+}
+
