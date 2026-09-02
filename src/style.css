@@ -119,3 +119,17 @@ canvas {
   color: var(--color-copper);
   box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
 }
+
+.split-screen {
+  display: flex;
+  justify-content: space-between;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.0) 0%, rgba(0, 0, 0, 0.95) 50%, rgba(0, 0, 0, 1) 100%);
+  width: 100vw;
+  min-height: 100vh;
+  position: relative;
+  padding: 40px;
+}
+
+.split-left, .split-right {
+  width: 50%;
+  height: 100%;
